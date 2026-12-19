@@ -114,6 +114,11 @@
     .product h3 { margin: 4px 0 8px; font-size: 26px; }
     .product p { color: var(--muted); margin: 0 0 10px; font-size: 17px; }
     .product .list { margin-bottom: 14px; }
+    /* portrait product video (wall calendar is a portrait device) */
+    .product.portrait { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); justify-content: start; }
+    .product.portrait video { aspect-ratio: 9 / 16; max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+    .product .note { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .product .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -370,10 +375,11 @@
       .contact-card {
         grid-template-columns: minmax(0, 1fr);
       }
-      .product {
+      .product, .product.portrait {
         grid-template-columns: minmax(0, 1fr);
         padding: 14px;
       }
+      .product.portrait video { max-height: 70vh; }
     }
   </style>
 </head>
@@ -387,6 +393,7 @@
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
       <div class="links" id="navLinks">
         <a href="#product">FlexiDon iX</a>
+        <a href="#calendar">Smart Calendar</a>
         <a href="#services">Services</a>
         <a href="#industries">Industries</a>
         <a href="#reference">Concepts</a>
@@ -453,6 +460,36 @@
           <li>Modbus TCP/RTU devices, DLMS/COSEM energy meters, MQTT and Sparkplug B to cloud and SCADA</li>
         </ul>
         <a href="#contact" class="btn-primary">Ask for a Demo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <h2 class="section-title">Smart Monthly Calendar</h2>
+    <p class="section-subtitle">
+      A wall-mounted, portrait touch calendar for the Indian home: the full Panchangam, voice announcements, live news and emergency alerts on one screen. Working prototype, designed and built end to end.
+    </p>
+    <div class="product portrait">
+      <video controls preload="metadata" playsinline poster="media/smart-calendar-poster.jpg">
+        <source src="media/smart-calendar-ad.mp4" type="video/mp4" />
+        <a href="media/smart-calendar-ad.mp4">Watch the Smart Monthly Calendar video</a>
+      </video>
+      <div>
+        <div class="badge">Wall calendar · Panchangam · Voice · Alerts</div>
+        <h3>Your wall just got smart.</h3>
+        <ul class="list">
+          <li>15.6&Prime; Full HD touch screen, portrait mounting. Tap any day for sunrise, sunset, Gowri and rasi palan</li>
+          <li>Full Panchangam for your city: tithi, nakshatra, Rahu Kalam, Nalla Neram, festivals and reminders</li>
+          <li>Voice announcements of the day, the weather and the news, in Tamil or English; each story read once</li>
+          <li>Live local and national headlines, refreshed every 30 minutes</li>
+          <li>Emergency severe-weather alerts on screen and by voice</li>
+          <li>Tamil and English today; Hindi and more regional languages are coming</li>
+        </ul>
+        <p class="note">Embedded Linux with a full-screen web interface, so the design is easy to extend. The video shows sample data.</p>
+        <div class="btn-row">
+          <a href="#contact" class="btn-primary">Ask for a Demo →</a>
+          <a href="#contact" class="btn-primary">Investors &amp; marketing partners: let&rsquo;s talk →</a>
+        </div>
       </div>
     </div>
   </section>
