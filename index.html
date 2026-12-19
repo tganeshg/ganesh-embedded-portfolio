@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <title>Ganesh Thiru – Embedded Linux & Industrial IoT R&D</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Embedded Linux and Industrial IoT product R&amp;D: IoT gateways, HMI systems and controllers, from idea to production-ready design. Featured product: FlexiDon iX, operator panel, PLC and data concentrator in one unit." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <!-- link previews (LinkedIn, WhatsApp, X): absolute URLs -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tganeshg.github.io/ganesh-embedded-portfolio/" />
+  <meta property="og:title" content="Ganesh Thiru – Embedded Linux &amp; Industrial IoT Product R&amp;D" />
+  <meta property="og:description" content="IoT gateways, HMI systems and controllers, from idea to production-ready design. Featured: FlexiDon iX, operator panel, PLC and data concentrator in one unit." />
+  <meta property="og:image" content="https://tganeshg.github.io/ganesh-embedded-portfolio/media/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --bg: #f5fdf7;
@@ -25,6 +36,7 @@
       font-size: 19px; /* ~120% of previous 16px */
     }
     a { color: var(--accent); text-decoration: none; }
+    section { scroll-margin-top: 72px; }   /* a menu jump stops below the sticky bar */
     header, section {
       max-width: 1280px;
       margin: 0 auto;
@@ -70,6 +82,38 @@
       color: var(--muted);
     }
     nav .links a:hover { color: var(--accent); }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .product {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 32px;
+      align-items: center;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+    }
+    .product video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #0b1f3a;
+      display: block;
+    }
+    .product h3 { margin: 4px 0 8px; font-size: 26px; }
+    .product p { color: var(--muted); margin: 0 0 10px; font-size: 17px; }
+    .product .list { margin-bottom: 14px; }
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -297,16 +341,39 @@
       border-top: 1px solid var(--border-subtle);
       margin-top: 20px;
     }
+    /* phones and narrow windows: the links fold into a menu button */
+    @media (max-width: 960px) {
+      .menu-btn { display: inline-block; }
+      nav .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 6px 16px 12px;
+      }
+      nav .links.open { display: block; }
+      nav .links a {
+        display: block;
+        margin: 0;
+        padding: 10px 0;
+        border-top: 1px solid var(--border-subtle);
+      }
+    }
     @media (max-width: 768px) {
       .hero {
         grid-template-columns: minmax(0, 1fr);
         padding-top: 32px;
       }
-      .hero-card { order: -1; }
       .contact-card {
         grid-template-columns: minmax(0, 1fr);
       }
-      nav .links { display: none; }
+      .product {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+      }
     }
   </style>
 </head>
@@ -317,12 +384,15 @@
         <span>G</span>
         <div>Ganesh Thiru – Embedded R&amp;D</div>
       </div>
-      <div class="links">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="links" id="navLinks">
+        <a href="#product">FlexiDon iX</a>
         <a href="#services">Services</a>
         <a href="#industries">Industries</a>
+        <a href="#reference">Concepts</a>
+        <a href="#poc">POC Projects</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
-        <a href="#poc">POC Projects</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -361,6 +431,31 @@
       </div>
     </div>
   </header>
+
+  <section id="product">
+    <h2 class="section-title">Featured Product: FlexiDon iX</h2>
+    <p class="section-subtitle">
+      Designed and built end to end: Embedded Linux, real-time PLC, touchscreen and web setup. One compact unit instead of a separate HMI, PLC, meter gateway and cloud box.
+    </p>
+    <div class="product">
+      <video controls preload="metadata" playsinline poster="media/flexidon-ix-poster.jpg">
+        <source src="media/flexidon-ix-ad.mp4" type="video/mp4" />
+        <a href="media/flexidon-ix-ad.mp4">Watch the FlexiDon iX video</a>
+      </video>
+      <div>
+        <div class="badge">Operator panel · PLC · Data concentrator</div>
+        <h3>See it. Control it. Connect it.</h3>
+        <ul class="list">
+          <li>Touchscreen with live values, each shown with its quality</li>
+          <li>Own operator pages, made by drag and drop in the browser, on screen within a second</li>
+          <li>Safe set-point changes: confirmed with Yes, checked by the PLC</li>
+          <li>Built-in PLC in ladder and structured text: test, simulate, watch it run live</li>
+          <li>Modbus TCP/RTU devices, DLMS/COSEM energy meters, MQTT and Sparkplug B to cloud and SCADA</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Ask for a Demo →</a>
+      </div>
+    </div>
+  </section>
 
   <section id="services">
     <h2 class="section-title">Embedded Product R&amp;D Services</h2>
@@ -442,16 +537,6 @@
             <li>Edge data loggers with local storage</li>
             <li>Integration with SCADA and cloud</li>
           </ul>
-          <div class="chips">
-            <span class="chip">Embedded Linux (Yocto / OpenWrt)</span>
-            <span class="chip">MQTT / IIoT</span>
-            <span class="chip">PLC &amp; HMI</span>
-            <span class="chip">Embedded C</span>
-            <span class="chip">ARM / ESP32</span>
-            <span class="chip">Modbus / Industrial Protocols</span>
-            <span class="chip">Linux Networking</span>
-            <span class="chip">LVGL / Embedded UI</span>
-          </div>
         </div>
       </div>
     </div>
@@ -678,6 +763,17 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // menu button (narrow screens): open and close the links; a tapped link closes it
+    var menuBtn = document.getElementById('menuBtn');
+    var navLinks = document.getElementById('navLinks');
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '✕' : '☰';
+    }
+    menuBtn.addEventListener('click', function() { setMenu(!navLinks.classList.contains('open')); });
+    navLinks.addEventListener('click', function(e) { if (e.target.tagName === 'A') setMenu(false); });
 
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
